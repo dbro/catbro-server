@@ -1,0 +1,11 @@
+api:
+  listen: ":1985"
+rtsp:
+  listen: ":8556"
+webrtc:
+  listen: ":8557"
+streams:
+  plaf203_sd:
+    - "petlibro://192.168.1.50?uid=YOUR_20CHAR_TUTK_UID&quality=any&audio=true"
+  plaf203_hd:
+    - "petlibro://192.168.1.50?uid=YOUR_20CHAR_TUTK_UID&quality=any&audio=true"

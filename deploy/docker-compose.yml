@@ -1,0 +1,43 @@
+services:
+  catbro-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    image: catbro-server:local
+    container_name: catbro-server
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./data:/data
+      - ./go2rtc.yaml:/etc/catbro/go2rtc.yaml:ro
+    command:
+      - "--petlibro-host"
+      - "127.0.0.1"
+      - "--petlibro-port"
+      - "1883"
+      - "--ha-host"
+      - "127.0.0.1"
+      - "--ha-port"
+      - "1883"
+      - "--state-file"
+      - "/data/state.toml"
+      - "--creds-file"
+      - "/data/creds.toml"
+      - "--log-file"
+      - "/data/mqtt.jsonl"
+      - "--timezone"
+      - "Europe/Berlin"
+      - "--go2rtc-config-file"
+      - "/etc/catbro/go2rtc.yaml"
+      - "--go2rtc-subnet"
+      - "192.168.1.0/24"
+      - "--audio-listen"
+      - "0.0.0.0:8088"
+      - "--audio-dir"
+      - "/data/audio"
+      - "--audio-base-url"
+      - "http://192.168.1.10:8088"
+      - "--tutk-mock-listen"
+      - "0.0.0.0:10240"
+      - "--tutk-mock-ip"
+      - "192.168.1.10"

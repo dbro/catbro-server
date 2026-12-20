@@ -1,0 +1,24 @@
+services:
+  catbro-server:
+    build: .
+    container_name: catbro-server
+    restart: unless-stopped
+    # host networking is simplest for cross-VLAN UDP/32761 discovery and go2rtc WebRTC;
+    # or switch to bridge mode and publish ports 1984, 8554, 8555, 8088.
+    network_mode: host
+    volumes:
+      - ./data:/data
+    command:
+      - --petlibro-host=127.0.0.1
+      - --petlibro-port=1883
+      - --ha-host=127.0.0.1
+      - --ha-port=1883
+      - --state-file=/data/state.toml
+      - --creds-file=/data/creds.toml
+      - --timezone=Europe/Berlin
+      # Replace with your IoT VLAN subnet CIDR:
+      - --go2rtc-subnet=192.168.50.0/24
+      # Replace with this Docker host's LAN IP reachable from your IoT VLAN:
+      - --audio-listen=0.0.0.0:8088
+      - --audio-dir=/data/audio
+      - --audio-base-url=http://192.168.1.50:8088

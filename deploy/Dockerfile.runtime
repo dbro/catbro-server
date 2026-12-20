@@ -1,0 +1,11 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    ffmpeg \
+    tzdata \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /data
+COPY catbro-server /usr/local/bin/catbro-server
+RUN chmod +x /usr/local/bin/catbro-server
+ENTRYPOINT ["/usr/local/bin/catbro-server"]

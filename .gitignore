@@ -1,0 +1,6 @@
+.claude/
+.omc/
+target/
+*.pcap
+*.jsonl
+creds.toml
